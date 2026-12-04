@@ -406,6 +406,11 @@ führt ein Link dorthin.
 Der Fortschrittsbalken zeigt den Anteil am Zielbetrag. Hat ein Ziel mehr Geld als den Zielbetrag,
 bleibt der Balken voll.
 
+Die **Länge** der Balken richtet sich nach dem Zielbetrag: Das größte Ziel reicht über die ganze
+Breite, kleinere Ziele bekommen entsprechend kürzere Balken (ein Ziel über 500 € neben einem über
+2.000 € also ein Viertel der Breite). Der leere Rest eines Balkens zeigt damit, wie viel Geld absolut
+noch fehlt. So sieht man auf einen Blick, welches Ziel fast erreicht ist und sich vorziehen ließe.
+
 ---
 
 ## 7. Buchen
@@ -506,6 +511,8 @@ Menü **Sparziele** oder **Verwalten** auf der Übersicht.
   Anzahl.
 - Jede Karte zeigt Symbol oder Bild, Name, „zugeordnet von Zielbetrag“, Fortschrittsbalken und
   darunter, falls vorhanden, „Zielbetrag erreicht“, Zieldatum und Priorität sowie die Beschreibung.
+- Die Balken sind wie auf der Übersicht so lang, wie das Ziel im Vergleich zum größten Ziel des
+  gewählten Reiters ist.
 - Ein Klick auf eine Karte öffnet den Dialog **Sparziel bearbeiten**.
 - **⠿** links ist der Griff zum Umsortieren (siehe [8.6](#86-reihenfolge-und-priorität)).
 

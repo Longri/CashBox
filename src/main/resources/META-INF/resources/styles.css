@@ -156,6 +156,12 @@
   min-width: 0;
 }
 
+/* Balkenlänge relativ zum größten Ziel (Breite setzt GoalProgress). Sehr kleine Ziele
+   bleiben trotzdem als kurzer Balken sichtbar. */
+.goal-progress {
+  min-width: 0.75rem;
+}
+
 .section-header {
   display: flex;
   flex-wrap: wrap;

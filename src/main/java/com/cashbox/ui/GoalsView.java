@@ -1,5 +1,6 @@
 package com.cashbox.ui;
 
+import java.math.BigDecimal;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -126,8 +127,10 @@ public class GoalsView extends VerticalLayout {
             goalList.add(emptyHint("Keine Sparziele mit Status „" + status.getLabel() + "“."));
         } else {
             GoalSorting.Handle handle = shown.size() > 1 ? GoalSorting.Handle.GRIP : GoalSorting.Handle.NONE;
+            BigDecimal largestTarget = GoalProgress.largestTarget(
+                    shown.stream().map(GoalDetails::targetAmount).toList());
             shown.forEach(goal -> {
-                Div item = sorting.item(goal.id(), goal.name(), goal.status(), handle, card(goal));
+                Div item = sorting.item(goal.id(), goal.name(), goal.status(), handle, card(goal, largestTarget));
                 item.addClassName("goal-item--card");
                 goalList.add(item);
             });
@@ -140,8 +143,11 @@ public class GoalsView extends VerticalLayout {
         return empty;
     }
 
-    /** Ein Ziel als antippbare Karte (natives {@code <button>}: per Tastatur erreichbar). */
-    private Component card(GoalDetails goal) {
+    /**
+     * Ein Ziel als antippbare Karte (natives {@code <button>}: per Tastatur erreichbar).
+     * Der Balken ist so lang, wie das Ziel im Vergleich zum größten Ziel des Reiters ist ({@link GoalProgress}).
+     */
+    private Component card(GoalDetails goal, BigDecimal largestTarget) {
         Span name = new Span(goal.name());
         name.addClassName("goal-row__name");
         Span amounts = new Span(Money.format(goal.assignedAmount()) + " von " + Money.format(goal.targetAmount()));
@@ -149,7 +155,7 @@ public class GoalsView extends VerticalLayout {
         Div head = new Div(name, amounts);
         head.addClassName("goal-row__head");
 
-        ProgressBar bar = new ProgressBar(0, 1, DashboardView.progress(goal.assignedAmount(), goal.targetAmount()));
+        ProgressBar bar = GoalProgress.bar(goal.assignedAmount(), goal.targetAmount(), largestTarget);
 
         Div body = new Div(head, bar);
         body.addClassName("goal-card__body");

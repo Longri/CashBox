@@ -1,7 +1,6 @@
 package com.cashbox.ui;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.util.List;
 
 import com.cashbox.model.GoalStatus;
@@ -123,15 +122,20 @@ public class DashboardView extends VerticalLayout {
             return;
         }
         GoalSorting.Handle handle = active.size() > 1 ? GoalSorting.Handle.GRIP : GoalSorting.Handle.NONE;
+        BigDecimal largestTarget = GoalProgress.largestTarget(
+                active.stream().map(AccountOverview.GoalInfo::target).toList());
         active.forEach(goal -> {
-            Div item = sorting.item(goal.id(), goal.name(), goal.status(), handle, goalRow(goal));
+            Div item = sorting.item(goal.id(), goal.name(), goal.status(), handle, goalRow(goal, largestTarget));
             item.addClassName("goal-item--row");
             goalList.add(item);
         });
     }
 
-    /** Eine Zielzeile; ein Tipp darauf führt zur Sparziel-Verwaltung. */
-    private Component goalRow(AccountOverview.GoalInfo goal) {
+    /**
+     * Eine Zielzeile; ein Tipp darauf führt zur Sparziel-Verwaltung.
+     * Der Balken ist so lang, wie das Ziel im Vergleich zum größten laufenden Ziel ist ({@link GoalProgress}).
+     */
+    private Component goalRow(AccountOverview.GoalInfo goal, BigDecimal largestTarget) {
         Span name = new Span(goal.name());
         name.addClassName("goal-row__name");
         Div title = new Div(name);
@@ -141,7 +145,7 @@ public class DashboardView extends VerticalLayout {
         Div head = new Div(title, amounts);
         head.addClassName("goal-row__head");
 
-        ProgressBar bar = new ProgressBar(0, 1, progress(goal.assigned(), goal.target()));
+        ProgressBar bar = GoalProgress.bar(goal.assigned(), goal.target(), largestTarget);
 
         Div body = new Div(head, bar);
         body.addClassName("goal-row__body");
@@ -149,12 +153,5 @@ public class DashboardView extends VerticalLayout {
         row.add(GoalAvatar.of(goal.id(), goal.icon(), goal.hasImage(), goalService, GoalAvatar.Size.SMALL), body);
         row.addClassNames("goal-row", "goal-row--link");
         return row;
-    }
-
-    /** Fortschritt für die {@link ProgressBar}: 0 bis 1, bei Überfüllung gedeckelt. */
-    static double progress(BigDecimal assigned, BigDecimal target) {
-        return target.signum() > 0
-                ? assigned.divide(target, 4, RoundingMode.HALF_UP).min(BigDecimal.ONE).doubleValue()
-                : 0;
     }
 }
