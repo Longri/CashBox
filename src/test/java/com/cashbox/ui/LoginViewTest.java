@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.info.BuildProperties;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import com.vaadin.browserless.SpringBrowserlessTest;
@@ -15,6 +17,8 @@ import com.vaadin.flow.component.login.LoginForm;
 @SpringBootTest
 class LoginViewTest extends SpringBrowserlessTest {
 
+    @Autowired BuildProperties build;
+
     @Test
     void anonymousSeesLoginForm() {
         navigate(LoginView.class);
@@ -22,10 +26,10 @@ class LoginViewTest extends SpringBrowserlessTest {
     }
 
     @Test
-    void showsLogoAboveName() {
+    void showsLogoAboveNameWithVersion() {
         navigate(LoginView.class);
         assertEquals(AppLogo.SRC, $(Image.class).single().getSrc());
-        assertEquals("CashBox", $(H1.class).single().getText());
+        assertEquals("CashBox v" + build.getVersion(), $(H1.class).single().getElement().getTextRecursively());
     }
 
     @Test

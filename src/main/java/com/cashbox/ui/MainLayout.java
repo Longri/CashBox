@@ -1,5 +1,8 @@
 package com.cashbox.ui;
 
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.boot.info.BuildProperties;
+
 import com.vaadin.flow.component.applayout.AppLayout;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.spring.security.AuthenticationContext;
@@ -19,9 +22,8 @@ import com.vaadin.flow.component.applayout.DrawerToggle;
 @PermitAll
 public class MainLayout extends AppLayout {
 
-    public MainLayout(AuthenticationContext auth) {
-        H1 title = new H1("CashBox");
-        title.addClassName("navbar-title");
+    public MainLayout(AuthenticationContext auth, ObjectProvider<BuildProperties> buildProperties) {
+        H1 title = AppTitle.create("navbar-title", buildProperties);
         title.getStyle().set("font-size", "var(--lumo-font-size-l)").set("margin", "0");
         Button logout = new Button("Abmelden (" + auth.getPrincipalName().orElse("?") + ")", e -> auth.logout());
         logout.getStyle().set("margin-left", "auto").set("margin-right", "var(--lumo-space-m)");

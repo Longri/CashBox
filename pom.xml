@@ -6,7 +6,7 @@
 
     <groupId>com.cashbox</groupId>
     <artifactId>cashbox</artifactId>
-    <version>1.1.0</version>
+    <version>1.1.1</version>
     <packaging>jar</packaging>
     <name>CashBox</name>
     <description>Verteilung des Guthabens eines Sparkontos auf virtuelle Spartöpfe</description>
@@ -133,6 +133,14 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
+                <executions>
+                    <!-- META-INF/build-info.properties: Version hinter „CashBox“ in der Oberfläche (AppTitle) -->
+                    <execution>
+                        <goals>
+                            <goal>build-info</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>com.vaadin</groupId>

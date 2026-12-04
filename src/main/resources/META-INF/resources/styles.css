@@ -23,6 +23,14 @@
   margin-inline-end: 4px;
 }
 
+/* Version hinter „CashBox“ (AppTitle): kleiner und leiser als der Name */
+.app-version {
+  color: var(--lumo-secondary-text-color);
+  font-size: 0.6em;
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Handy: Nur das Logo zeigt die App, sonst schiebt ein längerer Benutzername den Abmelden-Button
    aus dem Bild. Der Name bleibt für Screenreader lesbar. */
 @media (max-width: 600px) {

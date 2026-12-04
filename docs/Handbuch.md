@@ -233,6 +233,8 @@ Neue Datenbankänderungen spielt die Anwendung beim Start selbst ein. Mit `CASHB
 kommt immer die neueste Version. Mit einer festen Nummer (z. B. `1.0.1`) bleibt es bei dieser, bis man
 sie in der `.env` ändert.
 
+Welche Version läuft, steht in der Kopfzeile und auf der Anmeldeseite hinter „CashBox“.
+
 ### 3.2 Stoppen und Starten
 
 ```bash
@@ -343,7 +345,7 @@ frei ist. Neues Geld lässt sich beim Einbuchen auch gleich einem Sparziel zuord
 
 | Bereich | Inhalt |
 |---|---|
-| Kopfzeile links | **☰** blendet das Menü ein und aus, daneben Logo und „CashBox“ (auf schmalen Bildschirmen nur das Logo) |
+| Kopfzeile links | **☰** blendet das Menü ein und aus, daneben Logo und „CashBox“ mit der laufenden Version, z. B. „CashBox v1.1.0“ (auf schmalen Bildschirmen nur das Logo) |
 | Kopfzeile rechts | **Abmelden (Name)** zeigt, wer angemeldet ist, und meldet ab |
 | Menü | **Übersicht**, **Sparziele**, **Benutzer** (nur Admin), **Einstellungen** |
 
